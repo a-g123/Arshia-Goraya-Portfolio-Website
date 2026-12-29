@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arshia Goraya</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#a10050;--deep:#4d0027;--blush:#f7dce8;--petal:#efb8d0;--paper:#f6f7fb;--ink:#14182b;--muted:#4a5068}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1;letter-spacing:-.03em}
+h1{font-size:clamp(3rem,11vw,8rem);color:var(--rose)}
+h2{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1rem}
+h3{font-size:1.4rem;margin-bottom:.4rem}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{width:min(72rem,100% - 2.5rem);margin:auto}
+header{position:sticky;top:0;z-index:2;background:var(--paper)}
+header nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:1rem 0}
+nav a{text-decoration:none;font-weight:600;color:var(--ink);margin-right:1.1rem}
+nav a:hover,nav a[aria-current]{color:var(--rose)}
+.logo{font-size:1.8rem;color:var(--rose)!important}
+main{min-height:70vh}
+.view{padding:3rem 0 5rem}
+.hero{min-height:65vh;display:grid;align-content:center}
+.hero p{font-size:clamp(1.2rem,2.5vw,1.7rem);color:var(--muted);margin-top:1rem;max-width:36rem}
+.feature{display:grid;gap:1.5rem;align-items:center;padding:4rem 0}
+.shot{display:grid;place-content:center;text-align:center;aspect-ratio:4/3;padding:1rem;border-radius:1.5rem;background:linear-gradient(135deg,var(--blush),var(--petal));color:var(--deep);transition:transform .3s}
+.feature img.shot{width:100%;height:auto;object-fit:contain}
+.feature img.shot[src$="cover.svg"]{padding:0}
+.feature:hover .shot{transform:scale(1.02)}
+.feature p,.muted{color:var(--muted)}
+.btn{display:inline-block;margin:1rem .5rem 0 0;padding:.7rem 1.3rem;border:2px solid var(--rose);border-radius:99px;background:var(--rose);color:#fff;font:600 1rem "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.grid{display:grid;gap:2.5rem;margin-top:2rem}
+.job{padding:1.5rem 0;border-top:1px solid var(--petal);display:grid;gap:.25rem}
+@media(min-width:48rem){.feature{grid-template-columns:3fr 2fr;gap:3rem}.feature:nth-child(even) .shot{order:2}.grid,.cols{grid-template-columns:1fr 1fr}.job{grid-template-columns:14rem 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pop{opacity:0;transform:translateY(80px) scale(.9);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.pop.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pop{opacity:1;transform:none}}
+footer{background:var(--deep);color:#fff;padding:3.5rem 0}
+.foot{display:grid;gap:2.5rem;align-items:start}
+.foot nav{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.foot h2{font:400 1.6rem/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:0;margin-bottom:.8rem}
+.foot nav a{color:#fff;font-weight:400;font-size:1.15rem;margin:0}
+.foot nav a:hover,.foot nav a[aria-current]{color:var(--petal);text-decoration:underline}
+.boxes{display:grid;gap:1rem}
+.boxes a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:1.35rem 1.8rem;border-radius:1.25rem;background:rgb(255 255 255/.09);color:#fff;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}
+.boxes a:hover,.boxes a:focus-visible,.boxes a:active{background:var(--blush);color:var(--deep)}
+.boxes a span:last-child::after{content:" →";display:inline-block;opacity:0;translate:-6px 0;transition:opacity .2s,translate .2s}
+.boxes a:hover span:last-child::after,.boxes a:focus-visible span:last-child::after{opacity:1;translate:0 0}
+@media(min-width:48rem){.foot{grid-template-columns:1fr minmax(0,33rem);justify-content:space-between}}
+footer :focus-visible{outline-color:#fff}
+header{border-bottom:1px solid var(--petal);box-shadow:0 1px 4px rgb(77 0 39/.12)}
+header nav a[href^="mailto:"]{margin:0;padding:.55rem 1.3rem;border-radius:99px;background:var(--rose);color:#fff}
+header nav a[href^="mailto:"]:hover{background:var(--deep)}
+[data-page="home"]{padding-top:.75rem}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:75vh;padding:3rem 1.5rem;border-radius:clamp(2rem,8vw,7rem);background:var(--deep);text-align:center;justify-items:center}
+.hero h1{color:#fff}
+.hero p{color:#f0d5e1}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;border-radius:50%;pointer-events:none}
+.hero::before{width:18rem;height:18rem;background:radial-gradient(circle,rgb(161 0 80/.95),transparent 65%);animation:glow 4s ease-in-out infinite alternate}
+.hero::after{width:110rem;height:110rem;background:repeating-radial-gradient(circle,transparent 0 6rem,rgb(239 184 208/.13) 8rem,transparent 10rem);animation:ripple 5s linear infinite}
+@keyframes glow{to{scale:1.5;opacity:.7}}
+@keyframes ripple{from{scale:1}50%{scale:1.1}to{scale:1}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+.about{display:grid;gap:2.5rem;align-items:start;margin-top:1.5rem}
+.about p{margin-bottom:1rem}
+.about div h3:not(:first-child){margin-top:2rem}
+.portrait{width:100%;max-width:18rem;aspect-ratio:4/5;object-fit:cover;border-radius:1.5rem}
+@media(min-width:48rem){.about{grid-template-columns:18rem minmax(0,38rem);gap:3.5rem}}
+.job{background:#fff;border:1px solid var(--petal);border-radius:1.25rem;padding:1.5rem 1.75rem;margin-top:1rem;transition:transform .25s,box-shadow .25s,background .25s}
+.job:hover{transform:translateY(-6px) scale(1.015);background:var(--blush);box-shadow:0 14px 30px rgb(77 0 39/.18)}
+@media(prefers-reduced-motion:reduce){.job:hover{transform:none}}
+header nav a,.foot nav a{display:inline-block;transition:translate .25s cubic-bezier(.3,1.8,.5,1),scale .25s,color .2s}
+.foot nav a:hover,.foot nav a:focus-visible{translate:8px 0}
+@media(prefers-reduced-motion:reduce){header nav a:hover,header nav a:focus-visible,.foot nav a:hover,.foot nav a:focus-visible{translate:none;scale:none}}
+.roll,.roll>span{display:block}
+.roll{overflow:hidden}
+.roll>span{position:relative;transition:translate .35s cubic-bezier(.6,0,.2,1)}
+.roll>span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+header .links a:hover .roll>span,header .links a:focus-visible .roll>span{translate:0 -100%}
+/* dark mode */
+:root[data-theme="dark"]{color-scheme:dark;--paper:#171019;--ink:#f6f7fb;--muted:#c9c2d3;--rose:#ff7ab5;--petal:#5a2c45;--blush:#f7dce8}
+[data-theme="dark"] .shot{background:linear-gradient(135deg,#4d0027,#7a1248);color:#fff}
+[data-theme="dark"] .job{background:#241a29;color:var(--ink)}
+[data-theme="dark"] .job:hover{background:#3d1a33}
+[data-theme="dark"] .btn,[data-theme="dark"] header nav a[href^="mailto:"]{background:#a10050;border-color:#a10050;color:#fff}
+[data-theme="dark"] .foot nav a:hover,[data-theme="dark"] .foot nav a[aria-current]{color:#efb8d0}
+[data-theme="dark"] .boxes a:hover,[data-theme="dark"] .boxes a:focus-visible{color:#4d0027}
+#theme{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin-left:1rem;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+#theme:hover{background:var(--petal)}
+#theme svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.links{display:flex;flex-wrap:wrap;align-items:center}
+.foot nav.links{align-items:flex-start}
+/* project tiles and pages */
+#all{grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.tile{display:block;background:#fff;border:1px solid var(--petal);border-radius:1.25rem;padding:1rem;text-decoration:none;color:var(--ink);transition:translate .25s,box-shadow .25s}
+.tile:hover{translate:0 -6px;box-shadow:0 14px 30px rgb(77 0 39/.18)}
+.tile img.thumb{object-fit:contain;background:linear-gradient(135deg,var(--blush),var(--petal));padding:.6rem}
+.tile img.thumb[src$="cover.svg"]{padding:0}
+[data-theme="dark"] .tile img.thumb{background:linear-gradient(135deg,#4d0027,#7a1248)}
+.tile .thumb{display:block;width:100%;aspect-ratio:4/3;border-radius:.75rem;margin-bottom:1rem}
+.meta small{display:block;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.75rem}
+.summary{font-size:1.25rem;color:var(--muted);max-width:40rem}
+.tile p{color:var(--muted)}
+#case h2{max-width:22ch}
+.meta{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;margin:2rem 0}
+.meta .btn{margin-top:0}
+.banner{width:100%;border-radius:1.5rem}
+img.banner{display:block;width:auto;height:auto;max-width:100%;max-height:34rem;margin:0 auto}
+.banner.shot{aspect-ratio:16/7}
+img.banner[src^="data:"]{object-fit:contain;background:#fff}
+.block{max-width:46rem;margin:3.5rem auto 0}
+.block h3{font-size:2rem;margin-bottom:1rem}
+.block p{margin-bottom:1rem}
+.block ul{padding-left:1.2rem}
+.fade{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.fade.in{opacity:1;transform:none}
+[data-theme="dark"] .tile{background:#241a29}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}.tile:hover{translate:none}.fade:not(.in) .bar{transform:none}.fade:not(.in) .line{stroke-dashoffset:0}}
+</style>
+<script>
+/* set the theme before the page draws */
+let saved;try{saved=localStorage.getItem("theme")}catch{}
+document.documentElement.dataset.theme=saved||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+</script>
+</head>
+<body>
+<!-- Navigation Bar -->
+<header><nav class="wrap" aria-label="Main">
+  <a class="logo" href="#home" aria-label="Home">ag</a>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="https://drive.google.com/file/d/1caLmltlLKjaaHfmzwy22T4HB2X4DRlcJ/view?usp=sharing">Resume</a><a href="mailto:a3goraya@uwaterloo.ca">Contact</a><button type="button" id="theme"></button></div>
+</nav></header>
+
+<main>
+<!-- Home Section -->
+<section class="view wrap" data-page="home">
+  <div class="hero"><h1>Arshia Goraya</h1><p>At the intersection of business, technology & everything in between.</p></div>
+  <div id="featured"></div>
+  <a class="btn" href="#projects">See all work</a>
+</section>
+
+<!-- About Me Section -->
+<section class="view wrap" data-page="about" hidden>
+  <h2>About</h2>
+  <div class="about">
+    <img class="portrait" src="images/Arshia Goraya Headshot.jpg" alt="Arshia Goraya">
+    <div>
+      <h3>Hi, I’m Arshia.</h3>
+      <p>I study Statistics and Computing at the University of Waterloo, and I want to build products that make everyday work easier.</p>
+      <p>I’ve worked in freight operations, software QA, data and e-commerce, and most recently as a Product Manager at Purolator. I like getting to the root of a problem: talking to the people who deal with it, digging into the data and turning what I learn into something a team can build.</p>
+      <h3>Skills</h3><p class="muted">Research, roadmapping, Software (Python, SQL, R, JavaScript, C), Power BI, Excel VBA, SAP, Postman, Git, JIRA, Confluence</p>
+      <h3>Education</h3><p class="muted">Bachelor of Mathematics, Statistics and Computing @ The University of Waterloo. Graduating April 2028.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section class="view wrap" data-page="projects" hidden><h2>Projects</h2><div class="grid" id="all"></div></section>
+
+<!-- Single project page -->
+<section class="view wrap" data-page="case" id="case" hidden></section>
+
+<!-- Experience Section -->
+<section class="view wrap" data-page="experience" hidden>
+  <h2>Experience</h2>
+  <div class="job"><span>Sep 2026 to present</span><div><h3>Product Manager, Purolator</h3>Investigating invoicing failures, shaping air freight automation and go-to-market plans, and building Copilot agents.</div></div>
+  <div class="job"><span>Jan to Apr 2026</span><div><h3>Information Solutions Analyst, Maple Leaf Foods</h3>Automated SAP workflows, saving 50+ hours a month, and defined requirements for SAP enhancements.</div></div>
+  <div class="job"><span>Sep 2025 to Apr 2026</span><div><h3>Data Analyst, Tech+UW</h3>Built KPI dashboards and analyzed 6+ years of mentorship data.</div></div>
+  <div class="job"><span>May to Oct 2025</span><div><h3>Software QA Analyst, SGi Lighting</h3>Validated 150+ API integrations and cut defect resolution time by 40% through documentation.</div></div>
+  <div class="job"><span>May to Aug 2024</span><div><h3>Freight Operations Analyst, Bolloré Logistics</h3>Automated invoicing workflows across 1,000+ monthly shipments.</div></div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer><div class="wrap foot">
+  <nav class="links" aria-label="Footer"><h2>navigation</h2><a href="#home">home</a><a href="#about">about</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="https://drive.google.com/file/d/1caLmltlLKjaaHfmzwy22T4HB2X4DRlcJ/view?usp=sharing">resume</a></nav>
+  <div class="boxes">
+    <a href="mailto:a3goraya@uwaterloo.ca"><span>email</span><span>a3goraya@uwaterloo.ca</span></a>
+    <a href="https://www.linkedin.com/in/arshia-goraya-626290298/"><span>linkedin</span><span>linkedin.com/in/arshia-goraya-626290298</span></a>
+    <a href="https://github.com/a-g123"><span>github</span><span>github.com/a-g123</span></a>
+  </div>
+</div></footer>
+
+<script>
+/* ===== EDIT HERE ===== */
+/* Home page projects, in order */
+const FEATURED=["datafest","prodcon24","zombie"];
+/* Card pictures. Leave "" to use the same picture as the project page. */
+const THUMBS={prodcon25:"images/healthwins cover.svg",prodcon24:"images/training cover.svg",datafest:"images/datafest cover.svg",techuw:"images/mentorship cover.svg",interview:"images/interview cover.svg",website:"images/website cover.svg",covid:"images/covid cover.svg",deal:"images/deal cover.svg",zombie:"images/zombie cover.svg"};
+/* Project content. "image" is the picture on the project page.
+   Each section is [heading, paragraph, paragraph, ...]. */
+const CASES={
+ prodcon25:{name:"HealthWins",desc:"An app that turns healthy habits into financial rewards.",context:"ProdCon Case Competition",role:"Product Manager (fictional startup scenario)",tools:"Product strategy, MVP planning, roadmap development",image:"images/healthwins.jpg",
+  links:[["View pitch deck","https://drive.google.com/file/d/13faNyOniakJ5gFjZRH3uDS2E2bp8x_XP/view?usp=sharing"]],
+  sections:[
+   ["Project context","HealthWins is a wellness platform that connects everyday healthy habits with financial incentives, encouraging young adults to build healthier routines through personalized tracking, rewards and engagement."],
+   ["Background","As part of ProdCon 2025, our team took on the role of the founding team at UWorx, a fictional startup tasked with identifying a market opportunity and developing a product that could reach MVP within four years. Working with a $75,000 seed grant, we explored how technology could address an everyday challenge while remaining financially viable and scalable."],
+   ["The problem","Young adults often struggle to maintain consistent healthy habits. While wellness applications make it easier to track behaviours such as exercise, sleep and hydration, they don't always provide meaningful incentives to encourage long-term engagement. We wanted to explore how financial rewards could make healthy choices more tangible and motivating."],
+   ["Solution","We developed HealthWins, a wellness application that rewards users for maintaining healthy habits. The proposed platform combines daily habit tracking, an integrated rewards wallet, AI-powered coaching and optional group challenges. Users can track activities such as sleep, exercise, hydration and medication while earning incentives through cashback, discounts and savings opportunities."],
+   ["Key Takeaway","A strong product concept needs to balance user value with business viability.","This project reinforced the importance of looking beyond the initial product idea. Designing HealthWins required us to consider not only what users would find valuable, but also how the product could be funded, developed and scaled within real-world financial and operational constraints."]]},
+
+ prodcon24:{name:"Training Reimagined",desc:"A VR training concept for TD with progress tracking.",context:"ProdCon Case Competition",role:"Product strategy and concept development",tools:"Product design, Rollout strategy, VR training",image:"images/td reimagined dashboard.png",
+  links:[["View pitch deck","https://drive.google.com/file/d/1-Z5xCG6em6ASwz_Q9w4ItMjTylEqQKba/view?usp=sharing"]],
+  sections:[
+   ["Project context","Training Reimagined is a VR-based employee training concept that combines immersive learning experiences with a companion application for tracking employee development and progress."],
+   ["Background","The ProdCon 2024 case focused on TD's VR-based employee training pilot, where employees used Meta Quest 3 headsets to practise real-world scenarios in a simulated bank branch. Our challenge was to explore how this technology could be developed into a more structured employee training experience."],
+   ["The problem","How can TD build on its existing VR training initiative to create a more engaging and effective employee learning experience? We explored the opportunity to complement immersive training with a digital platform that allows employees to track their progress and monitor their development."],
+   ["Solution","We proposed an integrated training experience combining VR simulations with a progress-tracking application. The concept aimed to make employee development more interactive while providing a way to monitor training progress over time."],
+   ["Key Takeaway","Product innovation is about improving the experience, not just introducing new technology.","This project highlighted the importance of thinking beyond the technology itself. While VR offered an opportunity to make training more immersive, the overall experience needed to consider how employees would interact with the platform and continue tracking their development beyond individual training sessions."]]},
+
+ datafest:{name:"Legal Leasing Trends Analysis",desc:"How legal industry leasing changed after COVID.",context:"DataFest Data Competition",role:"Analyst",tools:"Python",image:"images/datafest cover.svg",
+  links:[["View code","https://github.com/a-g123/Data-Fest-2025"]],
+  sections:[
+   ["Project context","An exploratory data analysis project investigating how commercial real estate leasing patterns within the legal industry evolved following COVID-19, using industry data provided by Savills."],
+   ["Background","During DataFest 2025, our team worked with real-world commercial real estate data provided by Savills. We explored changes in legal industry leasing activity following the pandemic, looking for patterns that could help explain how demand for office space had evolved."],
+   ["The problem","How did COVID-19 reshape commercial leasing activity within the legal industry? With significant changes in workplace arrangements and office requirements following the pandemic, we wanted to investigate what historical leasing data could reveal about these evolving patterns."],
+   ["Solution","Our team developed an analytical presentation highlighting changes in legal industry leasing activity following COVID-19. Through data analysis and visualization, we translated historical leasing information into insights that could be communicated to stakeholders."],
+   ["Key Takeaway","Data becomes valuable when it can be translated into a meaningful story.","This experience reinforced the importance of looking beyond the numbers themselves. While identifying trends is an important part of data analysis, communicating why those trends matter is what makes the findings useful. Working under a tight deadline also strengthened my ability to prioritize analysis and communicate insights efficiently."]]},
+
+ techuw:{name:"Mentorship Insights Dashboard",desc:"Automating demographic data for the Tech+ mentorship program.",context:"Tech+UW Research Team",role:"Data Analyst",tools:"Excel, Power BI",links:[],
+  sections:[
+   ["Project context","A data reporting initiative focused on improving how the Tech+ mentorship program collects, organizes and visualizes demographic and participation data to support ongoing program evaluation."],
+   ["Background","As part of the Tech+UW Research Team, I worked with historical mentorship program data spanning 2019–2025. The program collected information across multiple cohorts, providing an opportunity to better understand participation, demographics and engagement trends over time."],
+   ["The problem","Mentorship data was distributed across multiple Google Sheets, making it difficult to efficiently consolidate information and monitor program trends. The manual nature of the reporting process also made consistent year-over-year comparisons more challenging.","The goal was to create a more structured and accessible reporting solution that would allow the research team to better understand program participation and demographics."],
+   ["Solution","I developed a centralized Power BI reporting solution that brings together historical mentorship data into three reports: Overall Program, Mentor Insights and Mentee Insights. The dashboards provide a more accessible way to explore demographic distributions, participation and engagement trends across program cohorts.","The reporting structure also supports recurring annual updates, reducing reliance on manually reviewing and consolidating information across multiple spreadsheets."],
+   ["Success measures",["Less manual processing time","Dashboard adoption by Tech+ staff","Accurate, complete demographic reporting"]],
+   ["Key Takeaway","Good reporting starts with understanding the data and the people who use it.","This project reinforced the importance of building dashboards around stakeholder needs rather than simply displaying available metrics. Organizing several years of historical data also highlighted how data consistency and structure directly influence the quality of insights that can be communicated."]]},
+
+ interview:{name:"AI Mock Interview Platform",desc:"Practice interviews with real-time AI feedback.",context:"GeeseHacks Hackathon",role:"React front end Developer",tools:"React",image:"images/interview.png",
+  links:[["View on Devpost","https://devpost.com/software/interview-prep-using-ai"]],
+  sections:[
+   ["Project context","An AI-powered interview preparation platform designed to help users practice technical and behavioural interviews through simulated interview experiences and real-time feedback."],
+   ["Background","Developed during GeeseHacks, a 24-hour hackathon, our team explored how AI could make interview preparation more accessible and interactive. We wanted to create a platform that allowed users to practice interview scenarios while receiving feedback to help identify areas for improvement."],
+   ["The problem","Preparing for interviews often involves practicing responses without having a clear understanding of how to improve them. Candidates may struggle to evaluate their answers independently or identify areas where their responses could be stronger.","We wanted to create a tool that could make interview practice more interactive by providing users with immediate feedback on their performance."],
+   ["Solution","We developed an AI-powered mock interview platform that allows users to practise interview questions and receive feedback on their responses. The platform was designed to provide a more interactive preparation experience, helping users identify opportunities to improve their interview performance.","Our team delivered a working prototype and presented the project through GeeseHacks."],
+   ["Key Takeaway","Building a product under time constraints requires prioritizing the core user experience.","This project strengthened my ability to translate a product concept into a working application while collaborating across development responsibilities. It also reinforced the importance of identifying which features are essential to demonstrating a product's value, especially when working within a limited development timeframe."]]},
+
+ website:{name:"Personal Portfolio Website",desc:"A personal website showcasing my projects, experience and skills.",context:"Personal Project",role:"Designer & Developer",tools:"HTML, CSS, JavaScript", image:"images/website home.png",
+  links:[["View site","..."], ["view code","..."]],
+  sections:[["What I built","Designed and developed a personal portfolio website using HTML, CSS and JavaScript to showcase my projects, technical skills and experience in an interactive, accessible format."]]},
+
+ covid:{name:"COVID Infection Model",desc:"Using statistics to explore and forecast infection trends.",context:"Coding project",role:"Developer",tools:"Python",
+  links:[["View code","https://github.com/a-g123/COVID-Infection-Modeling"]],
+  sections:[["What I built","A Python-based modelling project exploring COVID-19 infection trends through statistical analysis and forecasting."]]},
+
+ deal:{name:"Deal or No Deal",desc:"The game show, rebuilt in Python.",context:"Coding project",role:"Developer",tools:"Python, Tkinter",image:"images/deal or no deal.png",
+  links:[["View code","https://github.com/a-g123/deal-or-no-deal"]],
+  sections:[["What I built","A Python and Tkinter game inspired by the TV game show, incorporating randomized case values and banker offers that change throughout gameplay."]]},
+
+ zombie:{name:"Zombie Apocalypse",desc:"A grid-based survival game in Python.",context:"Coding project",role:"Developer",tools:"Python, Tkinter",image:"images/zombie game.png",
+  links:[["View code","https://github.com/a-g123/Zombie-Apocalypse"]],
+  sections:[["What I built","A Python survival game where players navigate a grid-based environment while avoiding zombie enemies."]]}
+};
+/* ===== END EDIT ===== */
+
+/* Generated pictures */
+const uri=body=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="sans-serif" font-size="12" fill="#4d0027"><rect width="400" height="300" fill="#f7dce8"/>${body}</svg>`);
+const bars=(vals,x,y,step,h,max)=>vals.map((v,i)=>`<rect x="${x+i*step}" y="${y-v/max*h}" width="${step*.65}" height="${v/max*h}" rx="3" fill="#a10050"/>`).join("");
+CASES.covid.image="images/covid cover.svg";
+CASES.techuw.image=uri(`<text x="20" y="30" font-size="17">Mentorship overview</text><text x="20" y="48">Sample data, not real program figures</text>
+${["Mentors 40","Mentees 120","Match rate 90%"].map((t,i)=>`<rect x="${20+i*123}" y="62" width="114" height="42" rx="8" fill="#fff"/><text x="${30+i*123}" y="88">${t}</text>`).join("")}
+<rect x="20" y="116" width="360" height="164" rx="8" fill="#fff"/><text x="32" y="136">Participants by cohort</text>${bars([50,65,80,95,115,135,160],40,258,48,105,160)}
+${[2019,2020,2021,2022,2023,2024,2025].map((y,i)=>`<text x="${40+i*48}" y="274">${y}</text>`).join("")}`);
+
+/* Flows and leasing highlights */
+document.head.insertAdjacentHTML("beforeend",`<style>
+.flow{list-style:none;display:grid;gap:2rem;max-width:30rem;margin:0 auto}
+.block .flow{padding:0}
+.flow li{position:relative;padding:1rem 1.25rem;border:2px solid var(--petal);border-radius:1rem;text-align:center;transition:opacity .5s,translate .5s;transition-delay:calc(var(--i)*.35s)}
+.flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-1.8rem;translate:-50%;color:var(--rose);font-size:1.3rem}
+.flow strong{display:block;color:var(--rose)}
+.flow img{width:100%;border-radius:.75rem;margin-top:.75rem}
+.fade:not(.in) .flow li{opacity:0;translate:0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.stats div{flex:1 1 11rem;padding:1.25rem;border-radius:1rem;border:2px solid var(--petal)}
+.stats strong{display:block;font-size:2.2rem;color:var(--rose)}
+@media(prefers-reduced-motion:reduce){.fade:not(.in) .flow li{opacity:1;translate:none}}
+</style>`);
+
+const flow=steps=>`<ol class="flow">${steps.map(([t,d],i)=>`<li style="--i:${i}"><strong>${t}</strong>${d}</li>`).join("")}</ol>`;
+
+CASES.techuw.flow=flow([
+  ["Collect","Mentorship data from 2019 to 2025 sat across multiple Google Sheets"],
+  ["Consolidate","Brought the historical data together in one place"],
+  ["Build","Created Overall Program, Mentor Insights and Mentee Insights reports in Power BI"],
+  ["Explore",`Sample dashboard<img src="${CASES.techuw.image}" alt="Sample mentorship dashboard with made-up figures">`]
+]);
+
+CASES.datafest.charts=`<h3>What happened to subletting</h3>
+<div class="stats">${[["19%","Sublet peak in 2021"],["15.5%","Sublet level by late 2024"],["0.949","Correlation between subletting and GDP"]].map(([n,t])=>`<div><strong>${n}</strong>${t}</div>`).join("")}</div>`;
+
+/* Build the pages */
+const picture=(p,cls,src=p.image)=>src?`<img class="${cls}" src="${src}" alt="">`:`<div class="${cls} shot" aria-hidden="true">Image: ${p.name}</div>`;
+const text=c=>c.map(x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${i}</li>`).join("")}</ul>`:`<p>${x}</p>`).join("");
+function showCase(p){
+  const blocks=p.sections.map(([h,...c])=>`<section class="block"><h3>${h}</h3>${text(c)}</section>`);
+  if(p.charts)blocks.splice(-1,0,`<section class="block">${p.charts}</section>`);
+  document.getElementById("case").innerHTML=`<h2>${p.name}</h2>
+  <p class="summary">${p.desc}</p>
+  <div class="meta">${[["Context",p.context],["Role",p.role],["Tools used",p.tools]].map(([a,b])=>`<div><small>${a}</small>${b}</div>`).join("")}<div>${p.links.map(([t,u])=>`<a class="btn" href="${u}">${t}</a>`).join("")}</div></div>
+  ${p.flow?`<section class="block">${p.flow}</section>`:picture(p,"banner")}${blocks.join("")}`;  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
+    document.querySelectorAll("#case .block").forEach(el=>{el.classList.add("fade");io.observe(el)});
+  }
+}
+featured.innerHTML=FEATURED.map(id=>{const p=CASES[id];return `<article class="feature">${picture(p,"shot",THUMBS[id]||p.image)}
+<div><h2>${p.name}</h2><p>${p.desc}</p><a class="btn" href="#p/${id}">Read more</a>${p.links[0]?`<a class="btn" href="${p.links[0][1]}">${p.links[0][0]}</a>`:""}</div></article>`}).join("");
+all.innerHTML=Object.entries(CASES).map(([id,p])=>`<a class="tile" href="#p/${id}">${picture(p,"thumb",THUMBS[id]||p.image)}<h3>${p.name}</h3><p>${p.desc}</p></a>`).join("");
+
+function route(){
+  const h=location.hash.slice(1);
+  const project=h.startsWith("p/")?CASES[h.slice(2)]:null;
+  if(project)showCase(project);
+  const page=project?"case":h!=="case"&&document.querySelector(`[data-page="${h}"]`)?h:"home";
+  document.querySelectorAll("[data-page]").forEach(s=>s.hidden=s.dataset.page!==page);
+  document.querySelectorAll(".links a").forEach(a=>a.hash==="#"+(project?"projects":page)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+/* scroll pop-up on the home page */
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("in");
+    else if(e.boundingClientRect.top>0)e.target.classList.remove("in");
+  }),{rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll('[data-page="home"] .feature>*, [data-page="home"]>.btn').forEach(el=>{
+    el.classList.add("pop");io.observe(el);
+    el.addEventListener("focusin",()=>el.classList.add("in"));
+  });
+}
+/* menu words roll up on hover */
+document.querySelectorAll("header .links a").forEach(a=>{
+  const t=a.textContent;
+  a.setAttribute("aria-label",t);
+  a.innerHTML=`<span class="roll" aria-hidden="true"><span data-t="${t}">${t}</span></span>`;
+});
+/* dark mode button */
+const root=document.documentElement,themeBtn=document.getElementById("theme");
+const icons={
+  moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>'
+};
+const label=()=>{
+  const dark=root.dataset.theme==="dark";
+  themeBtn.innerHTML=dark?icons.sun:icons.moon;
+  themeBtn.title=dark?"Switch to light mode":"Switch to dark mode";
+  themeBtn.setAttribute("aria-label",themeBtn.title);
+};
+themeBtn.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+  try{localStorage.setItem("theme",root.dataset.theme)}catch{}
+  label();
+};
+label();
+</script>
+</body>
+</html>
