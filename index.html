@@ -121,6 +121,16 @@ img.banner[src^="data:"]{object-fit:contain;background:#fff}
 .fade.in{opacity:1;transform:none}
 [data-theme="dark"] .tile{background:#241a29}
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}.tile:hover{translate:none}.fade:not(.in) .bar{transform:none}.fade:not(.in) .line{stroke-dashoffset:0}}
+/* phone menu */
+header .logo{margin-right:auto}
+#toggle{display:none;place-items:center;width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+#toggle:hover{background:var(--petal)}
+#toggle svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:47.99rem){
+  #toggle{display:grid}
+  header .links{display:none;order:1;width:100%;flex-direction:column;align-items:flex-start;gap:1rem;padding:.5rem 0}
+  header .links.open{display:flex}
+}
 </style>
 <script>
 /* set the theme before the page draws */
@@ -132,7 +142,11 @@ document.documentElement.dataset.theme=saved||(matchMedia("(prefers-color-scheme
 <!-- Navigation Bar -->
 <header><nav class="wrap" aria-label="Main">
   <a class="logo" href="#home" aria-label="Home">ag</a>
-  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="https://drive.google.com/file/d/1KNE1EPBbkUoktkcgKT6_vQxesSd_IW-F/view?usp=sharing">Resume</a><a href="mailto:a3goraya@uwaterloo.ca">Contact</a><button type="button" id="theme"></button></div>
+  <div class="links" id="menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="https://drive.google.com/file/d/1KNE1EPBbkUoktkcgKT6_vQxesSd_IW-F/view?usp=sharing">Resume</a><a href="mailto:a3goraya@uwaterloo.ca">Contact</a></div>
+  <button type="button" id="theme"></button>
+  <button type="button" id="toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
 </nav></header>
 
 <main>
@@ -338,6 +352,18 @@ document.querySelectorAll("header .links a").forEach(a=>{
   a.setAttribute("aria-label",t);
   a.innerHTML=`<span class="roll" aria-hidden="true"><span data-t="${t}">${t}</span></span>`;
 });
+
+/* phone menu */
+const toggle=document.getElementById("toggle"),menu=document.getElementById("menu");
+const setMenu=open=>{
+  menu.classList.toggle("open",open);
+  toggle.setAttribute("aria-expanded",open);
+  toggle.querySelector("path").setAttribute("d",open?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16");
+};
+toggle.onclick=()=>setMenu(!menu.classList.contains("open"));
+document.querySelector("header nav").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+  
 /* dark mode button */
 const root=document.documentElement,themeBtn=document.getElementById("theme");
 const icons={
@@ -350,6 +376,7 @@ const label=()=>{
   themeBtn.title=dark?"Switch to light mode":"Switch to dark mode";
   themeBtn.setAttribute("aria-label",themeBtn.title);
 };
+  
 themeBtn.onclick=()=>{
   root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
   try{localStorage.setItem("theme",root.dataset.theme)}catch{}
